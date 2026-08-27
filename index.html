@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVTrans Demo | Cross-Lingual Video Translation</title>
+  <meta name="description" content="Demo page for Cross Lingual Video Translation with Talking Face Synthesis: English-to-Vietnamese">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            serif: ["Georgia", "Times New Roman", "serif"]
+          },
+          colors: {
+            ink: "#111827",
+            muted: "#526070",
+            line: "#d8dee8",
+            soft: "#f5f7fb",
+            tealish: "#0f766e",
+            paperblue: "#2563eb"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-ink antialiased">
+  <div class="mx-auto my-2 w-[min(100%-16px,1180px)] border border-line bg-white shadow-2xl md:my-6">
+    <header class="border-b border-line px-6 py-8 md:px-12 md:py-10">
+      <p class="text-xs font-extrabold uppercase tracking-normal text-tealish">Paper Demo</p>
+      <h1 class="mt-3 max-w-5xl font-serif text-4xl leading-tight tracking-normal md:text-6xl">
+        Cross Lingual Video Translation with Talking Face Synthesis: English-to-Vietnamese
+      </h1>
+      <p class="mt-4 text-sm text-muted md:text-base">EVTrans demo benchmark | Vietnam Today and BBC News clips</p>
+      <p class="mt-2 max-w-4xl text-sm text-muted">
+        Static preview package generated on 2026-08-27. This GitHub Pages preview is intentionally concise and will be updated after the full benchmark write-up is consolidated.
+      </p>
+      <nav class="mt-6 flex flex-wrap gap-3" aria-label="Sections">
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="#abstract">Abstract</a>
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="#pipeline">Pipeline</a>
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="#demos">Demo Videos</a>
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="#benchmark">Benchmark Pack</a>
+      </nav>
+    </header>
+
+    <main class="px-6 md:px-12">
+      <section id="abstract" class="border-b border-line py-9">
+        <h2 class="text-2xl font-extrabold tracking-normal">Abstract</h2>
+        <p class="mt-4 max-w-5xl font-serif text-lg leading-8 text-slate-800">
+          We present an English-to-Vietnamese video translation workflow that preserves the visual identity and timing of the input speaker while replacing the source speech with Vietnamese audio. The pipeline combines automatic speech recognition, machine translation, Vietnamese voice synthesis, duration alignment, and talking-face synthesis. This preliminary demo uses two short Vietnam Today clips and three BBC News clips, each approximately 5-8 seconds, to compare LatentSync 1.6, LoRA Talk PAA, and IP-LAP Classic under the same ASR, translation, and TTS settings.
+        </p>
+      </section>
+
+      <section id="pipeline" class="border-b border-line py-9">
+        <h2 class="text-2xl font-extrabold tracking-normal">Main Pipeline</h2>
+        <img class="mt-5 block w-full rounded-lg border border-line bg-white" src="assets/main-pipeline.svg" alt="Main pipeline diagram">
+      </section>
+
+      <section id="sources" class="border-b border-line py-9">
+        <h2 class="text-2xl font-extrabold tracking-normal">Source Clips</h2>
+        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2" id="sourceGrid"></div>
+      </section>
+
+      <section id="demos" class="border-b border-line py-9">
+        <h2 class="text-2xl font-extrabold tracking-normal">Finished Demo Outputs</h2>
+        <p class="mt-3 max-w-4xl text-sm leading-6 text-muted">
+          Representative completed outputs are shown first. The exported pack already contains 15 final videos, aligned Vietnamese audio, dub-only videos, logs, and metadata.
+        </p>
+        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3" id="demoGrid"></div>
+      </section>
+
+      <section id="benchmark" class="py-9">
+        <h2 class="text-2xl font-extrabold tracking-normal">Benchmark Pack</h2>
+        <div class="mt-5 overflow-x-auto rounded-lg border border-line">
+          <table class="min-w-[760px] w-full border-collapse bg-white text-sm">
+            <thead class="bg-soft text-xs uppercase tracking-normal text-slate-700">
+              <tr>
+                <th class="border-b border-line px-3 py-3 text-left">Clip</th>
+                <th class="border-b border-line px-3 py-3 text-left">Source</th>
+                <th class="border-b border-line px-3 py-3 text-left">Models Completed</th>
+                <th class="border-b border-line px-3 py-3 text-left">Artifacts</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkRows"></tbody>
+          </table>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a class="rounded-md bg-ink px-3 py-2 text-sm font-bold text-white hover:bg-slate-800" href="selected_jobs.csv" download>Download selected jobs CSV</a>
+          <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="export_manifest.json" download>Download export manifest</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line px-6 py-6 text-xs leading-6 text-muted md:px-12">
+      Demo assets are short research excerpts used for qualitative inspection. Source attributions and original URLs are preserved in the export manifest.
+    </footer>
+  </div>
+
+  <script>
+    const clipMeta = {
+      vt_schools: { source: "Vietnam Today", title: "Schools step up English education", section: "00:00:30-00:00:38", file: "sources/vt_schools.mp4" },
+      vt_golden: { source: "Vietnam Today", title: "Vietnam Stands Before a Golden Opportunity", section: "00:03:00-00:03:08", file: "sources/vt_golden.mp4" },
+      bbc_beach: { source: "BBC News", title: "Ukraine accused of terror attack on Russian beach", section: "00:00:08-00:00:16", file: "sources/bbc_beach.mp4" },
+      bbc_odesa: { source: "BBC News", title: "I went to a Ukraine beach as Russian sea attacks intensify", section: "00:01:30-00:01:35", file: "sources/bbc_odesa.mp4" },
+      bbc_strikes: { source: "BBC News", title: "Three children among eight dead in Russian strikes on Ukraine", section: "00:00:00-00:00:08", file: "sources/bbc_strikes.mp4" }
+    };
+
+    const jobs = [
+      ["vt_schools", "LatentSync 1.6", "artifacts/vt_schools/latentsync_16/latentsync_translated_face.mp4", "artifacts/vt_schools/latentsync_16/source_with_vietnamese_audio.mp4", "artifacts/vt_schools/latentsync_16/vietnamese_tts_aligned.wav"],
+      ["vt_golden", "LoRA Talk PAA", "artifacts/vt_golden/loratalk_paa/loratalk_translated_face.mp4", "artifacts/vt_golden/loratalk_paa/source_with_vietnamese_audio.mp4", "artifacts/vt_golden/loratalk_paa/vietnamese_tts_aligned.wav"],
+      ["bbc_beach", "LatentSync 1.6", "artifacts/bbc_beach/latentsync_16/latentsync_translated_face.mp4", "artifacts/bbc_beach/latentsync_16/source_with_vietnamese_audio.mp4", "artifacts/bbc_beach/latentsync_16/vietnamese_tts_aligned.wav"],
+      ["bbc_odesa", "LoRA Talk PAA", "artifacts/bbc_odesa/loratalk_paa/loratalk_translated_face.mp4", "artifacts/bbc_odesa/loratalk_paa/source_with_vietnamese_audio.mp4", "artifacts/bbc_odesa/loratalk_paa/vietnamese_tts_aligned.wav"],
+      ["bbc_strikes", "IP-LAP Classic", "artifacts/bbc_strikes/iplap_classic/loratalk_translated_face.mp4", "artifacts/bbc_strikes/iplap_classic/source_with_vietnamese_audio.mp4", "artifacts/bbc_strikes/iplap_classic/vietnamese_tts_aligned.wav"]
+    ];
+
+    const byClip = Object.fromEntries(Object.keys(clipMeta).map((id) => [id, ["LatentSync 1.6", "LoRA Talk PAA", "IP-LAP Classic"]]));
+
+    function tag(text, cls = "") {
+      const tone = cls === "source"
+        ? "bg-sky-100 text-sky-800"
+        : cls === "model"
+          ? "bg-teal-100 text-teal-900"
+          : "bg-slate-100 text-slate-700";
+      return `<span class="inline-flex min-h-6 items-center rounded-full px-2 py-1 text-xs font-bold ${tone}">${text}</span>`;
+    }
+
+    document.getElementById("sourceGrid").innerHTML = Object.entries(clipMeta).map(([id, clip]) => `
+      <article class="overflow-hidden rounded-lg border border-line bg-white">
+        <video class="block aspect-video w-full bg-slate-950" controls preload="metadata" src="${clip.file}"></video>
+        <div class="p-4">
+          <h3 class="text-lg font-extrabold tracking-normal">${clip.title}</h3>
+          <div class="mt-3 flex flex-wrap gap-2">${tag(clip.source, "source")}${tag(clip.section)}${tag(id)}</div>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("demoGrid").innerHTML = jobs.map(([clipId, modelName, finalVideo, dubVideo, audio]) => {
+      const clip = clipMeta[clipId];
+      return `
+        <article class="overflow-hidden rounded-lg border border-line bg-white">
+          <video class="block aspect-video w-full bg-slate-950" controls preload="metadata" src="${finalVideo}"></video>
+          <div class="p-4">
+            <h3 class="min-h-12 text-base font-extrabold tracking-normal">${clip.title}</h3>
+            <div class="mt-3 flex flex-wrap gap-2">${tag(clip.source, "source")}${tag(modelName, "model")}${tag(clip.section)}</div>
+            <audio class="mt-3 w-full" controls preload="metadata" src="${audio}"></audio>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="${finalVideo}" download>Final video</a>
+              <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="${dubVideo}" download>Dub-only video</a>
+              <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="${audio}" download>VI audio</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.getElementById("benchmarkRows").innerHTML = Object.entries(clipMeta).map(([id, clip]) => `
+      <tr>
+        <td class="border-b border-line px-3 py-3 align-top"><strong>${id}</strong><br><span class="text-muted">${clip.title}</span></td>
+        <td class="border-b border-line px-3 py-3 align-top">${clip.source}<br><span class="text-muted">${clip.section}</span></td>
+        <td class="border-b border-line px-3 py-3 align-top"><div class="flex flex-wrap gap-2">${byClip[id].map((model) => tag(model, "model")).join("")}</div></td>
+        <td class="border-b border-line px-3 py-3 align-top text-muted">Final video, source video, prepared 25fps video, English audio, Vietnamese raw/aligned audio, dub-only video, metadata, logs.</td>
+      </tr>
+    `).join("");
+  </script>
+</body>
+</html>

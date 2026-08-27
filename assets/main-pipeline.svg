@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 420" role="img" aria-labelledby="title desc">
+  <title id="title">Main pipeline for English-to-Vietnamese talking-face video translation</title>
+  <desc id="desc">Input video is processed through ASR, machine translation, Vietnamese voice cloning, temporal alignment, and talking-face synthesis.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity=".14"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="420" rx="18" fill="url(#paper)"/>
+  <path d="M0 0h1180v84H0z" fill="#0f172a"/>
+  <text x="48" y="54" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Cross-Lingual Video Translation Pipeline</text>
+  <text x="846" y="52" font-family="Inter, Arial, sans-serif" font-size="15" fill="#cbd5e1">English speech to Vietnamese talking face</text>
+
+  <g filter="url(#shadow)" font-family="Inter, Arial, sans-serif">
+    <g transform="translate(42 142)">
+      <rect width="154" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+      <rect x="18" y="18" width="118" height="60" rx="8" fill="#dbeafe"/>
+      <circle cx="64" cy="48" r="18" fill="#2563eb"/>
+      <path d="M82 38h24v34H82z" fill="#0f766e"/>
+      <text x="77" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Source Video</text>
+    </g>
+    <g transform="translate(250 142)">
+      <rect width="154" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+      <path d="M42 76c0-32 70-32 70 0" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/>
+      <rect x="54" y="32" width="46" height="52" rx="20" fill="#0f766e"/>
+      <text x="77" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">ASR</text>
+    </g>
+    <g transform="translate(458 142)">
+      <rect width="154" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="39" y="49" font-size="24" font-weight="800" fill="#2563eb">EN</text>
+      <path d="M67 48h36" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="108" y="49" font-size="24" font-weight="800" fill="#0f766e">VI</text>
+      <text x="77" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Translation</text>
+    </g>
+    <g transform="translate(666 142)">
+      <rect width="154" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+      <path d="M34 66h18l18-31 22 58 18-27h18" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="77" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">VI TTS</text>
+    </g>
+    <g transform="translate(874 142)">
+      <rect width="154" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+      <path d="M41 40h72M41 58h72M41 76h72" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="53" cy="58" r="9" fill="#2563eb"/>
+      <circle cx="95" cy="76" r="9" fill="#0f766e"/>
+      <text x="77" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Alignment</text>
+    </g>
+    <g transform="translate(666 292)">
+      <rect width="362" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="181" y="32" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Talking-Face Synthesis</text>
+      <text x="181" y="56" text-anchor="middle" font-size="13" fill="#475569">LatentSync 1.6 | LoRA Talk PAA | IP-LAP Classic</text>
+    </g>
+  </g>
+  <g stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M196 198h50"/>
+    <path d="M404 198h50"/>
+    <path d="M612 198h50"/>
+    <path d="M820 198h50"/>
+    <path d="M951 254v34"/>
+    <path d="M666 329H125c-34 0-62-28-62-62v-7"/>
+  </g>
+  <rect x="48" y="300" width="520" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="72" y="329" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">Benchmark Pack</text>
+  <text x="72" y="354" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">5 clips: 2 Vietnam Today + 3 BBC News, 5-8 seconds each, exported with video, audio, logs, and metadata.</text>
+  <rect x="48" y="94" width="1084" height="10" rx="5" fill="url(#accent)" opacity=".9"/>
+</svg>

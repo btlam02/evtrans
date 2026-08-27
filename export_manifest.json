@@ -14,14 +14,6 @@
         "file": "outputs/paper_demo_sources_20260827/web/vt_schools.mp4"
       },
       {
-        "id": "vt_golden",
-        "source": "Vietnam Today",
-        "title": "Vietnam Stands Before a Golden Opportunity",
-        "url": "https://www.youtube.com/watch?v=gzC2KVeA-4k",
-        "section": "00:03:00-00:03:08",
-        "file": "outputs/paper_demo_sources_20260827/web/vt_golden.mp4"
-      },
-      {
         "id": "bbc_beach",
         "source": "BBC News",
         "title": "Ukraine accused of terror attack on Russian beach",
@@ -242,62 +234,6 @@
       }
     },
     {
-      "clip": "vt_golden",
-      "lip_model": "iplap_classic",
-      "job_id": "20260827_093446_9c80d6da",
-      "submitted_clip": "vt_golden_retry",
-      "files": {
-        "input_video": "artifacts/vt_golden/iplap_classic/input.mp4",
-        "prepared_video": "artifacts/vt_golden/iplap_classic/prepared_25fps.mp4",
-        "english_audio": "artifacts/vt_golden/iplap_classic/english_16k.wav",
-        "vietnamese_audio_raw": "artifacts/vt_golden/iplap_classic/vietnamese_tts_raw.wav",
-        "vietnamese_audio_aligned": "artifacts/vt_golden/iplap_classic/vietnamese_tts_aligned.wav",
-        "audio_dub_video": "artifacts/vt_golden/iplap_classic/source_with_vietnamese_audio.mp4",
-        "final_video": "artifacts/vt_golden/iplap_classic/loratalk_translated_face.mp4",
-        "face_crop_video": "artifacts/vt_golden/iplap_classic/loratalk_face_crop.mp4",
-        "metadata": "artifacts/vt_golden/iplap_classic/metadata.json",
-        "job_state": "artifacts/vt_golden/iplap_classic/job_state.json",
-        "log": "artifacts/vt_golden/iplap_classic/pipeline.log"
-      }
-    },
-    {
-      "clip": "vt_golden",
-      "lip_model": "latentsync_16",
-      "job_id": "20260827_093446_19d7f64d",
-      "submitted_clip": "vt_golden_retry",
-      "files": {
-        "input_video": "artifacts/vt_golden/latentsync_16/input.mp4",
-        "prepared_video": "artifacts/vt_golden/latentsync_16/prepared_25fps.mp4",
-        "english_audio": "artifacts/vt_golden/latentsync_16/english_16k.wav",
-        "vietnamese_audio_raw": "artifacts/vt_golden/latentsync_16/vietnamese_tts_raw.wav",
-        "vietnamese_audio_aligned": "artifacts/vt_golden/latentsync_16/vietnamese_tts_aligned.wav",
-        "audio_dub_video": "artifacts/vt_golden/latentsync_16/source_with_vietnamese_audio.mp4",
-        "final_video": "artifacts/vt_golden/latentsync_16/latentsync_translated_face.mp4",
-        "metadata": "artifacts/vt_golden/latentsync_16/metadata.json",
-        "job_state": "artifacts/vt_golden/latentsync_16/job_state.json",
-        "log": "artifacts/vt_golden/latentsync_16/pipeline.log"
-      }
-    },
-    {
-      "clip": "vt_golden",
-      "lip_model": "loratalk_paa",
-      "job_id": "20260827_093446_4c9c0ccd",
-      "submitted_clip": "vt_golden_retry",
-      "files": {
-        "input_video": "artifacts/vt_golden/loratalk_paa/input.mp4",
-        "prepared_video": "artifacts/vt_golden/loratalk_paa/prepared_25fps.mp4",
-        "english_audio": "artifacts/vt_golden/loratalk_paa/english_16k.wav",
-        "vietnamese_audio_raw": "artifacts/vt_golden/loratalk_paa/vietnamese_tts_raw.wav",
-        "vietnamese_audio_aligned": "artifacts/vt_golden/loratalk_paa/vietnamese_tts_aligned.wav",
-        "audio_dub_video": "artifacts/vt_golden/loratalk_paa/source_with_vietnamese_audio.mp4",
-        "final_video": "artifacts/vt_golden/loratalk_paa/loratalk_translated_face.mp4",
-        "face_crop_video": "artifacts/vt_golden/loratalk_paa/loratalk_face_crop.mp4",
-        "metadata": "artifacts/vt_golden/loratalk_paa/metadata.json",
-        "job_state": "artifacts/vt_golden/loratalk_paa/job_state.json",
-        "log": "artifacts/vt_golden/loratalk_paa/pipeline.log"
-      }
-    },
-    {
       "clip": "vt_schools",
       "lip_model": "iplap_classic",
       "job_id": "20260827_093447_8a8a6ad7",
@@ -446,36 +382,6 @@
       "error": "Command failed with exit code 1: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/bin/python /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py --input /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_b18eb45d/prepared_25fps.mp4 --audio /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_b18eb45d/vietnamese_tts_aligned.wav --output_dir /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_b18eb45d/loratalk --landmark_gen_checkpoint_path /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/landmark_pretrain.pth --renderer_checkpoint_path /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/renderer_checkpoint.pth --mouth_open_scale 1.100 --mouth_temporal_smooth 0.250 --debug_landmark_path /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_b18eb45d/loratalk/mouth_aperture_debug.json\n 39%|███▊      | 75/194 [00:28<00:28,  4.14it/s]\n 39%|███▉      | 76/194 [00:28<00:27,  4.35it/s]\n 40%|███▉      | 77/194 [00:29<00:26,  4.50it/s]\n 40%|████      | 78/194 [00:29<00:25,  4.61it/s]\n 41%|████      | 79/194 [00:29<00:22,  5.13it/s]\n 41%|████      | 80/194 [00:29<00:20,  5.54it/s]\n 42%|████▏     | 81/194 [00:29<00:21,  5.28it/s]\n 42%|████▏     | 82/194 [00:29<00:19,  5.68it/s]\n 43%|████▎     | 83/194 [00:30<00:18,  6.00it/s]\n 43%|████▎     | 84/194 [00:30<00:19,  5.58it/s]\n 44%|████▍     | 85/194 [00:30<00:22,  4.84it/s]\n 44%|████▍     | 86/194 [00:30<00:25,  4.18it/s]\n 45%|████▍     | 87/194 [00:31<00:29,  3.59it/s]\n 45%|████▌     | 88/194 [00:31<00:28,  3.73it/s]\n 46%|████▌     | 89/194 [00:31<00:24,  4.31it/s]\n 46%|████▋     | 90/194 [00:31<00:21,  4.85it/s]\n 47%|████▋     | 91/194 [00:31<00:19,  5.31it/s]\n 47%|████▋     | 92/194 [00:32<00:17,  5.67it/s]\n 48%|████▊     | 93/194 [00:32<00:16,  5.98it/s]\n 48%|████▊     | 94/194 [00:32<00:17,  5.58it/s]\n 49%|████▉     | 95/194 [00:32<00:16,  5.87it/s]/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/lib/python3.10/site-packages/face_alignment/api.py:215: UserWarning: No faces were detected.\n  warnings.warn(\"No faces were detected.\")\n\n 49%|████▉     | 95/194 [00:32<00:34,  2.91it/s]\nTraceback (most recent call last):\n  File \"/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py\", line 650, in <module>\n    full = merge_face_contour_only(original_background, T_input_frame[2], T_ori_face_coordinates[2][1],fa)   #(H,W,3)\n  File \"/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py\", line 177, in merge_face_contour_only\n    preds = fa.get_landmarks(input_img)[0]  # 68x2\nTypeError: 'NoneType' object is not subscriptable"
     },
     {
-      "clip": "vt_golden",
-      "submitted_clip": "vt_golden",
-      "lip_model": "loratalk_paa",
-      "job_id": "20260827_091011_7c3aacdf",
-      "status": "error",
-      "phase": "error",
-      "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_7c3aacdf/source_with_vietnamese_audio.mp4",
-      "error": "Command failed with exit code 1: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/bin/python /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py --input /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_7c3aacdf/prepared_25fps.mp4 --audio /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_7c3aacdf/vietnamese_tts_aligned.wav --output_dir /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_7c3aacdf/loratalk --landmark_gen_checkpoint_path /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/landmark/loratalk_landmark.pth --renderer_checkpoint_path /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/renderer/paa_renderer.pth --mouth_open_scale 1.100 --mouth_temporal_smooth 0.250 --debug_landmark_path /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_7c3aacdf/loratalk/mouth_aperture_debug.json\n landmark_generator_model loaded from :  /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/landmark/loratalk_landmark.pth\nLoad checkpoint from: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/landmark/loratalk_landmark.pth\n renderer loaded from :  /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/renderer/paa_renderer.pth\n/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n  warnings.warn(\n/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.\n  warnings.warn(msg)\nPerceptual loss:\n\tMode: vgg19\nLoad checkpoint from: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/renderer/paa_renderer.pth\nReading video frames ... from /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_7c3aacdf/prepared_25fps.mp4\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1787797742.328071 2424211 gl_context_egl.cc:85] Successfully initialized EGL. Major : 1 Minor: 5\nI0000 00:00:1787797742.366291 2424306 gl_context.cc:344] GL version: 3.2 (OpenGL ES 3.2 NVIDIA 595.84), renderer: NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2\nINFO: Created TensorFlow Lite XNNPACK delegate for CPU.\nTraceback (most recent call last):\n  File \"/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py\", line 325, in <module>\n    raise NotImplementedError  # no face in any frame\nNotImplementedError"
-    },
-    {
-      "clip": "vt_golden",
-      "submitted_clip": "vt_golden",
-      "lip_model": "latentsync_16",
-      "job_id": "20260827_091011_8cd38672",
-      "status": "done",
-      "phase": "done",
-      "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_8cd38672/latentsync_translated_face.mp4",
-      "error": null
-    },
-    {
-      "clip": "vt_golden",
-      "submitted_clip": "vt_golden",
-      "lip_model": "iplap_classic",
-      "job_id": "20260827_091011_1f3cc8f6",
-      "status": "error",
-      "phase": "error",
-      "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_1f3cc8f6/source_with_vietnamese_audio.mp4",
-      "error": "Command failed with exit code 1: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/bin/python /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py --input /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_1f3cc8f6/prepared_25fps.mp4 --audio /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_1f3cc8f6/vietnamese_tts_aligned.wav --output_dir /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_1f3cc8f6/loratalk --landmark_gen_checkpoint_path /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/landmark_pretrain.pth --renderer_checkpoint_path /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/renderer_checkpoint.pth --mouth_open_scale 1.100 --mouth_temporal_smooth 0.250 --debug_landmark_path /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_1f3cc8f6/loratalk/mouth_aperture_debug.json\n landmark_generator_model loaded from :  /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/landmark_pretrain.pth\nLoad checkpoint from: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/landmark_pretrain.pth\n renderer loaded from :  /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/renderer_checkpoint.pth\n/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n  warnings.warn(\n/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/env/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.\n  warnings.warn(msg)\nPerceptual loss:\n\tMode: vgg19\nLoad checkpoint from: /home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/pretrained/renderer_checkpoint.pth\nReading video frames ... from /home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_091011_1f3cc8f6/prepared_25fps.mp4\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1787798044.433344 2426893 gl_context_egl.cc:85] Successfully initialized EGL. Major : 1 Minor: 5\nI0000 00:00:1787798044.473255 2427004 gl_context.cc:344] GL version: 3.2 (OpenGL ES 3.2 NVIDIA 595.84), renderer: NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2\nINFO: Created TensorFlow Lite XNNPACK delegate for CPU.\nTraceback (most recent call last):\n  File \"/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRATalk/third_party/IP_LAP/inference_single.py\", line 325, in <module>\n    raise NotImplementedError  # no face in any frame\nNotImplementedError"
-    },
-    {
       "clip": "vt_schools",
       "submitted_clip": "vt_schools",
       "lip_model": "loratalk_paa",
@@ -593,36 +499,6 @@
       "status": "done",
       "phase": "done",
       "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_092414_fbdedc1a/loratalk_translated_face.mp4",
-      "error": null
-    },
-    {
-      "clip": "vt_golden",
-      "submitted_clip": "vt_golden_retry",
-      "lip_model": "loratalk_paa",
-      "job_id": "20260827_093446_4c9c0ccd",
-      "status": "done",
-      "phase": "done",
-      "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_093446_4c9c0ccd/loratalk_translated_face.mp4",
-      "error": null
-    },
-    {
-      "clip": "vt_golden",
-      "submitted_clip": "vt_golden_retry",
-      "lip_model": "latentsync_16",
-      "job_id": "20260827_093446_19d7f64d",
-      "status": "done",
-      "phase": "done",
-      "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_093446_19d7f64d/latentsync_translated_face.mp4",
-      "error": null
-    },
-    {
-      "clip": "vt_golden",
-      "submitted_clip": "vt_golden_retry",
-      "lip_model": "iplap_classic",
-      "job_id": "20260827_093446_9c80d6da",
-      "status": "done",
-      "phase": "done",
-      "final_video": "/home/i86/WorkingSpace/Lbeos/Thesis/LSApp/outputs/20260827_093446_9c80d6da/loratalk_translated_face.mp4",
       "error": null
     },
     {

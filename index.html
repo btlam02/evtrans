@@ -28,16 +28,11 @@
   </script>
 </head>
 <body class="bg-slate-100 text-ink antialiased">
-  <div class="mx-auto my-2 w-[min(100%-16px,1180px)] border border-line bg-white shadow-2xl md:my-6">
+  <div class="mx-auto my-2 w-[min(100%-16px,1500px)] border border-line bg-white shadow-2xl md:my-6">
     <header class="border-b border-line px-6 py-8 md:px-12 md:py-10">
       <p class="text-xs font-extrabold uppercase tracking-normal text-tealish">Paper Demo</p>
       <h1 class="mt-3 max-w-5xl font-serif text-4xl leading-tight tracking-normal md:text-6xl">
-        Cross Lingual Video Translation with Talking Face Synthesis: English-to-Vietnamese
-      </h1>
-      <p class="mt-4 text-sm text-muted md:text-base">EVTrans demo benchmark | Vietnam Today and BBC News clips</p>
-      <p class="mt-2 max-w-4xl text-sm text-muted">
-        Static preview package generated on 2026-08-27. This GitHub Pages preview is intentionally concise and will be updated after the full benchmark write-up is consolidated.
-      </p>
+        An End-to-End System for English-to-Vietnamese Video Translation with Talking Face Generation      </h1>
       <nav class="mt-6 flex flex-wrap gap-3" aria-label="Sections">
         <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="#abstract">Abstract</a>
         <a class="rounded-md border border-line px-3 py-2 text-sm font-bold text-ink hover:bg-soft" href="#pipeline">Pipeline</a>
@@ -52,18 +47,13 @@
           Video has become a major medium for education, research, and entertainment but most of the online video content is still primarily in English and Vietnamese users are unable to access it. Subtitles and manual dubbing for example, both reduce the immersion of video viewing and are very expensive. In this study, we present an all-in-one and deployable English-to-Vietnamese video translation system with automatic speech recognition, machine translation, text-to-speech synthesis, and talking-face synthesis. Instead of focusing on the development of one model, we benchmark all the modern models at each stage based on task-specific quality levels, computational power and time, processing speed, and the efficiency and deployment of the model. Based on these evaluations, we select good models and integrate them into a modular system for automatic speech translation. The proposed pipeline focuses on reproducibility, component interchangeability, and practical application in different computing environments. The experiments demonstrate the effectiveness of the proposed model combination and the trade-offs between translation quality, synthesis quality, computational cost, and inference efficiency. The resulting framework can be used as a reference to build English-to-Vietnamese video translation systems and systematic evaluation of current models on the major steps of the video translation process.
         </p>
         <p class="mt-4 max-w-5xl text-sm font-bold leading-6 text-slate-700">
-          Index Terms-English-Vietnamese Video Translation, Face Synthesis, ASR, Machine Translation, TTS.
+          Keywords: English-Vietnamese Video Translation, Face Synthesis, ASR, Machine Translation, TTS.
         </p>
       </section>
 
       <section id="pipeline" class="border-b border-line py-9">
         <h2 class="text-2xl font-extrabold tracking-normal">Main Pipeline</h2>
         <img class="mt-5 block w-full rounded-lg border border-line bg-white" src="assets/EVTransPipeline.png" alt="Main pipeline diagram">
-      </section>
-
-      <section id="sources" class="border-b border-line py-9">
-        <h2 class="text-2xl font-extrabold tracking-normal">Source Clips</h2>
-        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2" id="sourceGrid"></div>
       </section>
 
       <section id="demos" class="border-b border-line py-9">
@@ -81,8 +71,7 @@
     const clipMeta = {
       vt_schools: { source: "Vietnam Today", title: "Schools step up English education", section: "00:00:30-00:00:38", file: "sources/vt_schools.mp4" },
       bbc_beach: { source: "BBC News", title: "Ukraine accused of terror attack on Russian beach", section: "00:00:08-00:00:16", file: "sources/bbc_beach.mp4" },
-      bbc_odesa: { source: "BBC News", title: "I went to a Ukraine beach as Russian sea attacks intensify", section: "00:01:30-00:01:35", file: "sources/bbc_odesa.mp4" },
-      bbc_strikes: { source: "BBC News", title: "Three children among eight dead in Russian strikes on Ukraine", section: "00:00:00-00:00:08", file: "sources/bbc_strikes.mp4" }
+      bbc_odesa: { source: "BBC News", title: "I went to a Ukraine beach as Russian sea attacks intensify", section: "00:01:30-00:01:35", file: "sources/bbc_odesa.mp4" }
     };
 
     const modelRuns = [
@@ -100,23 +89,13 @@
       return `<span class="inline-flex min-h-6 items-center rounded-full px-2 py-1 text-xs font-bold ${tone}">${text}</span>`;
     }
 
-    document.getElementById("sourceGrid").innerHTML = Object.entries(clipMeta).map(([id, clip]) => `
-      <article class="overflow-hidden rounded-lg border border-line bg-white">
-        <video class="block aspect-video w-full bg-slate-950" controls preload="metadata" src="${clip.file}"></video>
-        <div class="p-4">
-          <h3 class="text-lg font-extrabold tracking-normal">${clip.title}</h3>
-          <div class="mt-3 flex flex-wrap gap-2">${tag(clip.source, "source")}${tag(clip.section)}${tag(id)}</div>
-        </div>
-      </article>
-    `).join("");
-
     function outputCard(clipId, model) {
       const base = `artifacts/${clipId}/${model.slug}`;
       const finalVideo = `${base}/${model.finalFile}`;
       const dubVideo = `${base}/source_with_vietnamese_audio.mp4`;
       const audio = `${base}/vietnamese_tts_aligned.wav`;
       return `
-        <article class="min-w-[260px] flex-1 overflow-hidden rounded-lg border border-line bg-white md:min-w-[300px]">
+        <article class="overflow-hidden rounded-lg border border-line bg-white">
           <video class="block aspect-video w-full bg-slate-950" controls preload="metadata" src="${finalVideo}"></video>
           <div class="p-4">
             <h4 class="text-sm font-extrabold tracking-normal">${model.name}</h4>
@@ -140,8 +119,8 @@
               <div class="mt-2 flex flex-wrap gap-2">${tag(clip.source, "source")}${tag(clip.section)}${tag(clipId)}</div>
             </div>
           </div>
-          <div class="mt-4 flex gap-4 overflow-x-auto pb-2">
-            <article class="min-w-[260px] flex-1 overflow-hidden rounded-lg border border-line bg-white md:min-w-[300px]">
+          <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <article class="overflow-hidden rounded-lg border border-line bg-white">
               <video class="block aspect-video w-full bg-slate-950" controls preload="metadata" src="${clip.file}"></video>
               <div class="p-4">
                 <h4 class="text-sm font-extrabold tracking-normal">Source video</h4>

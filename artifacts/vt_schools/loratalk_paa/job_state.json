@@ -9,11 +9,11 @@
   "translation_vi": "Thứ Tư, Ngày FunLish. Được triển khai từ tháng mười. Chương trình đã khuyến khích học sinh của tất cả các lớp sử dụng tiếng Anh trong lớp học và bằng tiếng Anh.",
   "model": {
     "lip": {
-      "id": "loratalk_paa",
-      "name": "LoRA-Talk Landmark + PAA",
-      "short_name": "LoRA-Talk + PAA",
-      "description": "Mô hình chính thức kết hợp LoRA-Talk Landmark và bộ kết xuất PAA.",
-      "landmark_checkpoint": "/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/landmark/loratalk_landmark.pth",
+      "id": "loratalk_v24",
+      "name": "LoRA-Talk",
+      "short_name": "LoRA-Talk",
+      "description": "LoRA-Talk (landmark_generator_vi_v2, step 37500) + IP-LAP renderer; re-rendered 2026-12-05 with the app settings, same Vietnamese audio.",
+      "landmark_checkpoint": "assets/checkpoints/loratalk/landmark/landmark_generator_vi_v2.pth",
       "renderer_checkpoint": "/home/i86/WorkingSpace/Lbeos/Thesis/LipSync/LoRA-Talk/checkpoints/renderer/paa_renderer.pth",
       "backend": "loratalk",
       "wav2lip_dir": null,
@@ -58,7 +58,8 @@
     "run_loratalk": true,
     "lip_backend": "loratalk",
     "loratalk_mouth_open_scale": 1.1,
-    "loratalk_mouth_temporal_smooth": 0.25
+    "loratalk_mouth_temporal_smooth": 0.25,
+    "loratalk_stabilize": true
   },
   "error": null,
   "files": {

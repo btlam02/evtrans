@@ -93,12 +93,12 @@
         <h2>Hướng dẫn</h2>
         <p style="margin:0">Bạn sẽ xem <b id="n-trials">15</b> đoạn video ngắn (5–8 giây). Mỗi video là một bản tin tiếng Anh đã được
           dịch và lồng giọng tiếng Việt, khuôn miệng người nói được tạo lại để khớp với giọng Việt. Các video được trình bày
-          <b>ngẫu nhiên và ẩn tên phương pháp</b>. Thời gian dự kiến: khoảng 8–10 phút.</p>
+          <b>ngẫu nhiên và ẩn tên phương pháp</b>. Thời gian dự kiến: khoảng 6–8 phút.</p>
         <ul class="tight">
           <li>Vui lòng dùng <b>tai nghe</b> hoặc loa, ở nơi yên tĩnh, và xem trên màn hình đủ lớn.</li>
           <li>Xem hết mỗi video ít nhất một lần, sau đó có thể xem lại bao nhiêu lần tùy ý.</li>
-          <li>Chấm điểm từng video <b>độc lập</b> theo thang 1–5 cho 3 tiêu chí bên dưới.</li>
-          <li>Video gốc tiếng Anh có thể mở để tham khảo chất lượng hình ảnh ban đầu.</li>
+          <li>Chấm điểm từng video <b>độc lập</b> theo thang 1–5 cho 4 tiêu chí bên dưới.</li>
+          <li>Mở video gốc (tiếng Anh) bên dưới mỗi video để so sánh, nhất là khi chấm tiêu chí L3 (duy trì nhận dạng).</li>
         </ul>
         <table class="scale-table" aria-label="Thang điểm">
           <tr><td>5</td><td>Rất tốt: không nhận ra lỗi, trông như video thật</td></tr>
@@ -199,29 +199,26 @@
 </div>
 
 <script src="config.js"></script>
+<script src="stimuli.js"></script>
 <script>
 (() => {
   "use strict";
   const CFG = Object.assign({ ENDPOINT: "", STUDY_ID: "evtrans-mos-v1", REQUIRE_FULL_PLAY: true }, window.MOS_CONFIG || {});
   const STORE_KEY = "mos_state_" + CFG.STUDY_ID;
 
-  // ---- Stimuli: 5 clips × 3 lip-sync back-ends of EVTrans ----
-  const CLIPS = ["vt_schools", "vt_golden", "bbc_beach", "bbc_odesa", "bbc_strikes"];
-  const MODELS = {
-    latentsync_16: "latentsync_translated_face.mp4",
-    iplap_classic: "loratalk_translated_face.mp4",
-    loratalk_paa:  "loratalk_translated_face.mp4",
-  };
+  // ---- Stimuli: selected clips × 3 lip-sync back-ends of EVTrans (see stimuli.js) ----
+  const STIMULI_CFG = window.MOS_STIMULI;
   const STIMULI = [];
-  for (const clip of CLIPS) for (const [model, file] of Object.entries(MODELS)) {
+  for (const clip of STIMULI_CFG.clips) for (const model of STIMULI_CFG.models) {
     STIMULI.push({ id: `${clip}__${model}`, clip, model,
-      src: `../artifacts/${clip}/${model}/${file}`, ref: `../sources/${clip}.mp4` });
+      src: `media/${clip}/${model}.mp4`, ref: `media/${clip}/original.mp4` });
   }
 
   const CRITERIA = [
-    { key: "lipsync", title: "Đồng bộ khẩu hình", desc: "Chuyển động môi có khớp với giọng nói tiếng Việt không?" },
-    { key: "visual",  title: "Chất lượng hình ảnh", desc: "Vùng miệng, cằm, răng có sắc nét và tự nhiên không? Có nhòe, rung, viền ghép không?" },
-    { key: "overall", title: "Mức độ tự nhiên tổng thể", desc: "Nhìn chung video có giống một người thật đang nói tiếng Việt không?" },
+    { key: "lipsync",  title: "L1 · Đồng bộ khẩu hình (Lip Synchronization)", desc: "Chuyển động môi có khớp với giọng nói tiếng Việt không?" },
+    { key: "natural",  title: "L2 · Độ tự nhiên (Naturalness)", desc: "Khuôn mặt, vùng miệng, cằm có tự nhiên không? Có nhòe, rung, viền ghép không?" },
+    { key: "identity", title: "L3 · Duy trì nhận dạng (Identity Preservation)", desc: "Người trong video có giữ đúng diện mạo như video gốc không?" },
+    { key: "overall",  title: "L4 · Chất lượng tổng thể (Overall Quality)", desc: "Nhìn chung, chất lượng video lồng tiếng này thế nào?" },
   ];
   const SCALE = ["Rất kém", "Kém", "Trung bình", "Tốt", "Rất tốt"];
 
@@ -370,7 +367,7 @@
       return { study_id: state.study_id, participant_id: state.participant_id, name: state.participant.name,
         native_vi: state.participant.native_vi, experience: state.participant.experience, device: state.participant.device,
         trial: i + 1, stimulus: id, clip: s.clip, model: s.model,
-        lipsync: a.lipsync ?? "", visual: a.visual ?? "", overall: a.overall ?? "",
+        lipsync: a.lipsync ?? "", natural: a.natural ?? "", identity: a.identity ?? "", overall: a.overall ?? "",
         plays: a.plays ?? 0, time_ms: a.time_ms ?? 0, comment: a.comment ?? "",
         started_at: state.started_at, finished_at: state.finished_at || "", user_agent: state.user_agent };
     });

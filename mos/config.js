@@ -3,7 +3,7 @@
 // Leave empty ("") to collect results only via the JSON/CSV download at the end.
 window.MOS_CONFIG = {
   ENDPOINT: "",
-  STUDY_ID: "evtrans-mos-v1",
+  STUDY_ID: "evtrans-mos-v2",
   // Rating is unlocked only after the clip has been played to the end once.
   REQUIRE_FULL_PLAY: true,
 };

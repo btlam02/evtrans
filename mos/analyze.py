@@ -24,8 +24,9 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
-CRITERIA = ["lipsync", "visual", "overall"]
+CRITERIA = ["lipsync", "natural", "identity", "overall"]
 MODEL_NAMES = {
+    "nolip": "Không đồng bộ môi",
     "latentsync_16": "LatentSync 1.6",
     "iplap_classic": "IP-LAP",
     "loratalk_paa": "LoRA-Talk",
@@ -151,11 +152,12 @@ def main() -> None:
 
     if args.latex:
         print("\n% LaTeX")
-        print("\\begin{tabular}{l" + "c" * len(CRITERIA) + "}\n\\toprule")
-        print("Method & Lip-sync & Visual quality & Overall \\\\\n\\midrule")
+        print("\\begin{tabular}{l" + "c" * (len(CRITERIA) + 1) + "}\n\\toprule")
+        print("Method & L1 Lip-sync & L2 Naturalness & L3 Identity & L4 Overall & Avg \\\\\n\\midrule")
         for m in models:
             cells = [f"{summary[(m, c)][0]:.2f} $\\pm$ {summary[(m, c)][1]:.2f}" for c in CRITERIA]
-            print(f"{MODEL_NAMES[m]} & " + " & ".join(cells) + " \\\\")
+            avg = st.fmean(summary[(m, c)][0] for c in CRITERIA)
+            print(f"{MODEL_NAMES[m]} & " + " & ".join(cells) + f" & {avg:.2f} \\\\")
         print("\\bottomrule\n\\end{tabular}")
 
 

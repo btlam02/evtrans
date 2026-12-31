@@ -11,7 +11,7 @@
 const SHEET_NAME = "ratings";
 const COLUMNS = [
   "received_at", "study_id", "participant_id", "name", "native_vi", "experience", "device",
-  "trial", "stimulus", "clip", "model", "lipsync", "visual", "overall",
+  "trial", "stimulus", "clip", "model", "lipsync", "natural", "identity", "overall",
   "plays", "time_ms", "comment", "started_at", "finished_at", "user_agent",
 ];
 

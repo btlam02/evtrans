@@ -152,6 +152,7 @@
           <p class="vlabel" id="trial-title">Video</p>
           <video id="v-test" controls playsinline preload="auto"></video>
           <div class="lock-note" id="lock-note">Hãy xem hết video một lần để mở khóa phần chấm điểm.</div>
+          <div class="status err hidden" id="video-err">Không tải được video. <button type="button" class="btn ghost" id="btn-reload-video" style="padding:4px 10px;margin-left:6px">Tải lại video</button></div>
           <details class="ref" id="ref-box">
             <summary>Xem video gốc (tiếng Anh) để tham khảo</summary>
             <video id="v-ref" controls playsinline preload="none"></video>
@@ -198,8 +199,9 @@
   </footer>
 </div>
 
-<script src="config.js"></script>
-<script src="stimuli.js"></script>
+<script>document.write('<script src="endpoint.js?t=' + Date.now() + '"><\/script>');</script>
+<script src="config.js?v=4"></script>
+<script src="stimuli.js?v=4"></script>
 <script>
 (() => {
   "use strict";
@@ -208,6 +210,7 @@
 
   // ---- Stimuli: selected clips × 3 lip-sync back-ends of EVTrans (see stimuli.js) ----
   const STIMULI_CFG = window.MOS_STIMULI;
+  const MEDIA_VERSION = STIMULI_CFG.version || 1;
   const STIMULI = [];
   for (const clip of STIMULI_CFG.clips) for (const model of STIMULI_CFG.models) {
     STIMULI.push({ id: `${clip}__${model}`, clip, model,
@@ -299,7 +302,8 @@
     $("prog-bar").style.width = `${(state.idx / n) * 100}%`;
     $("prog-label").textContent = `Video ${state.idx + 1} / ${n}`;
     $("trial-title").textContent = `Video ${state.idx + 1}`;
-    vt.src = s.src; vt.load();
+    $("video-err").classList.add("hidden");
+    vt.src = s.src + "?v=" + MEDIA_VERSION; vt.load();
     vr.pause(); vr.removeAttribute("src"); vr.dataset.src = s.ref; $("ref-box").open = false;
     for (const c of CRITERIA) {
       document.querySelectorAll(`input[name=${c.key}]`).forEach(r => { r.checked = String(a[c.key]) === r.value; });
@@ -319,11 +323,16 @@
   $("btn-prev").addEventListener("click", () => { if (state.idx > 0) { commitTime(); state.idx--; save(); showTrial(); } });
 
   $("ref-box").addEventListener("toggle", () => {
-    if ($("ref-box").open && !vr.getAttribute("src")) { vr.src = vr.dataset.src; }
+    if ($("ref-box").open && !vr.getAttribute("src")) { vr.src = vr.dataset.src + "?v=" + MEDIA_VERSION; }
     if ($("ref-box").open) vt.pause(); else vr.pause();
   });
   vr.addEventListener("play", () => vt.pause());
   vt.addEventListener("play", () => { vr.pause(); });
+  vt.addEventListener("error", () => { $("video-err").classList.remove("hidden"); });
+  $("btn-reload-video").addEventListener("click", () => {
+    $("video-err").classList.add("hidden");
+    vt.src = stimById[state.order[state.idx]].src + "?v=" + MEDIA_VERSION + "&r=" + Date.now(); vt.load();
+  });
   vt.addEventListener("ended", () => {
     const a = currentAnswer(); a.plays += 1; a.completed = true; save();
     setLocked(false); updateNext();
@@ -410,10 +419,10 @@
     renderStatus();
     try {
       const body = JSON.stringify({ study_id: state.study_id, participant_id: state.participant_id, rows: rows() });
-      const sameOrigin = new URL(CFG.ENDPOINT, location.href).origin === location.origin;
-      if (sameOrigin) {
-        // Local mos/server.py: real response, so a failed save is reported.
-        const res = await fetch(CFG.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body });
+      if (!/script\.google\.com/.test(CFG.ENDPOINT)) {
+        // mos/server.py (same machine or through the HTTPS tunnel): text/plain keeps it a
+        // CORS "simple request" (no preflight); the server answers with JSON we can check.
+        const res = await fetch(CFG.ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || !out.ok) throw new Error(out.error || "HTTP " + res.status);
       } else {

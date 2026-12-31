@@ -1,10 +1,10 @@
 # EVTrans MOS study
 
 Static page (GitHub Pages: `https://btlam02.github.io/evtrans/mos/`) for rating the EVTrans
-English→Vietnamese dubbed outputs: **5 clips × 4 conditions = 20 stimuli**:
-no lip-sync (source video + Vietnamese dub, lower anchor), IP-LAP, LoRA-Talk, LatentSync 1.6.
+English→Vietnamese dubbed outputs: **5 clips × 3 lip-sync methods = 15 stimuli**:
+IP-LAP, LoRA-Talk, LatentSync 1.6.
 
-Clips (listed in `stimuli.js`, files in `media/<clip>/<condition>.mp4`): bbc_breaking (8–16 s),
+Clips (listed in `stimuli.js`, files in `media/<clip>/<method>.mp4`): bbc_breaking (8–16 s),
 bbc_interview (0–8 s), vtv4_anchor (0–8 s), newsline_anchor, vt_schools. They were chosen for
 frontal, well-lit faces and SyncNet LSE-C; profile/hand-held clips were dropped.
 

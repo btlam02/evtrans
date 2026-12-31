@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVTrans | Đánh giá MOS lồng tiếng Anh–Việt</title>
+  <meta name="description" content="Khảo sát MOS (Mean Opinion Score) cho video dịch Anh–Việt có đồng bộ khẩu hình của hệ thống EVTrans.">
+  <style>
+    :root {
+      --ink: #111827; --muted: #526070; --line: #d8dee8; --soft: #f5f7fb;
+      --accent: #0f766e; --accent-soft: #ccfbf1; --warn: #b45309; --bg: #eef1f6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .shell { width: min(calc(100% - 16px), 1100px); margin: 16px auto 40px; background: #fff;
+      border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 40px rgba(15,23,42,.08); overflow: hidden; }
+    header { padding: 28px 32px 20px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 8px 0 6px; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    .sub { color: var(--muted); margin: 0; }
+    main { padding: 24px 32px 32px; }
+    .hidden { display: none !important; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: #fff; }
+    .card + .card { margin-top: 16px; }
+    .soft { background: var(--soft); }
+    ul.tight { margin: 6px 0 0; padding-left: 20px; } ul.tight li { margin: 4px 0; }
+    label.field { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
+    input[type=text], select { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 15px; }
+    .check input { margin-top: 4px; width: 18px; height: 18px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; font: inherit; font-weight: 700;
+      border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .spacer { flex: 1; }
+    .scale-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    .scale-table td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+    .scale-table td:first-child { font-weight: 800; width: 44px; text-align: center; }
+
+    /* Progress */
+    .progress { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+    .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+    .progress-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* Trial */
+    .trial-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+    @media (min-width: 900px) { .trial-grid { grid-template-columns: 1.6fr 1fr; } }
+    video { display: block; width: 100%; aspect-ratio: 16/9; background: #0b1020; border-radius: 8px; }
+    .vlabel { font-size: 13px; font-weight: 800; color: var(--muted); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; }
+    details.ref { margin-top: 14px; }
+    details.ref summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--muted); }
+    details.ref video { margin-top: 8px; }
+    .lock-note { font-size: 13px; color: var(--warn); margin-top: 8px; font-weight: 600; }
+    .crit { margin-bottom: 16px; }
+    .crit-title { font-weight: 800; font-size: 15px; }
+    .crit-desc { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+    .likert { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .likert input { position: absolute; opacity: 0; pointer-events: none; }
+    .likert label { display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border: 1px solid var(--line); border-radius: 8px;
+      cursor: pointer; font-size: 11px; color: var(--muted); text-align: center; line-height: 1.2; user-select: none; background: #fff; }
+    .likert label b { font-size: 18px; color: var(--ink); }
+    .likert label:hover { border-color: var(--accent); }
+    .likert input:checked + label { background: var(--accent); border-color: var(--accent); color: #e6fffb; }
+    .likert input:checked + label b { color: #fff; }
+    .likert input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    fieldset:disabled .likert label { opacity: .45; cursor: not-allowed; }
+    .comment { width: 100%; min-height: 56px; padding: 8px 10px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+
+    .status { padding: 12px 14px; border-radius: 8px; font-size: 14px; margin-top: 12px; }
+    .status.ok { background: var(--accent-soft); color: #134e4a; }
+    .status.err { background: #fef3c7; color: #78350f; }
+    footer { border-top: 1px solid var(--line); padding: 16px 32px; font-size: 12px; color: var(--muted); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <p class="eyebrow">EVTrans · Subjective evaluation</p>
+    <h1>Đánh giá MOS: video dịch Anh–Việt có đồng bộ khẩu hình</h1>
+    <p class="sub">Mean Opinion Score cho các video lồng tiếng Việt do hệ thống EVTrans tạo ra.</p>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section id="screen-intro">
+      <div class="card soft">
+        <h2>Hướng dẫn</h2>
+        <p style="margin:0">Bạn sẽ xem <b id="n-trials">15</b> đoạn video ngắn (5–8 giây). Mỗi video là một bản tin tiếng Anh đã được
+          dịch và lồng giọng tiếng Việt, khuôn miệng người nói được tạo lại để khớp với giọng Việt. Các video được trình bày
+          <b>ngẫu nhiên và ẩn tên phương pháp</b>. Thời gian dự kiến: khoảng 8–10 phút.</p>
+        <ul class="tight">
+          <li>Vui lòng dùng <b>tai nghe</b> hoặc loa, ở nơi yên tĩnh, và xem trên màn hình đủ lớn.</li>
+          <li>Xem hết mỗi video ít nhất một lần, sau đó có thể xem lại bao nhiêu lần tùy ý.</li>
+          <li>Chấm điểm từng video <b>độc lập</b> theo thang 1–5 cho 3 tiêu chí bên dưới.</li>
+          <li>Video gốc tiếng Anh có thể mở để tham khảo chất lượng hình ảnh ban đầu.</li>
+        </ul>
+        <table class="scale-table" aria-label="Thang điểm">
+          <tr><td>5</td><td>Rất tốt: không nhận ra lỗi, trông như video thật</td></tr>
+          <tr><td>4</td><td>Tốt: có lỗi nhỏ nhưng không gây khó chịu</td></tr>
+          <tr><td>3</td><td>Trung bình: lỗi thấy rõ, hơi khó chịu</td></tr>
+          <tr><td>2</td><td>Kém: lỗi rõ ràng, gây khó chịu</td></tr>
+          <tr><td>1</td><td>Rất kém: lỗi nghiêm trọng, không chấp nhận được</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Thông tin người đánh giá</h2>
+        <label class="field" for="p-name">Tên hoặc biệt danh (không bắt buộc)</label>
+        <input type="text" id="p-name" maxlength="60" autocomplete="off" placeholder="Ví dụ: Rater-07">
+        <label class="field" for="p-native">Tiếng Việt có phải tiếng mẹ đẻ của bạn không?</label>
+        <select id="p-native">
+          <option value="">-- Chọn --</option>
+          <option value="yes">Có</option>
+          <option value="no">Không</option>
+        </select>
+        <label class="field" for="p-exp">Bạn có kinh nghiệm về xử lý ảnh, video hoặc AI không?</label>
+        <select id="p-exp">
+          <option value="">-- Chọn --</option>
+          <option value="none">Không</option>
+          <option value="some">Có, một chút</option>
+          <option value="expert">Có, chuyên môn</option>
+        </select>
+        <label class="field" for="p-device">Thiết bị phát âm thanh</label>
+        <select id="p-device">
+          <option value="">-- Chọn --</option>
+          <option value="headphones">Tai nghe</option>
+          <option value="speakers">Loa ngoài</option>
+          <option value="laptop">Loa laptop / điện thoại</option>
+        </select>
+        <label class="check"><input type="checkbox" id="p-consent">
+          <span>Tôi đồng ý để câu trả lời ẩn danh này được dùng cho mục đích nghiên cứu.</span></label>
+        <div class="row" style="margin-top:18px">
+          <button class="btn" id="btn-start" disabled>Bắt đầu đánh giá</button>
+          <button class="btn ghost hidden" id="btn-resume">Tiếp tục phiên trước</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRIAL ============ -->
+    <section id="screen-trial" class="hidden">
+      <div class="progress"><div id="prog-bar"></div></div>
+      <div class="progress-label" id="prog-label"></div>
+
+      <div class="trial-grid">
+        <div>
+          <p class="vlabel" id="trial-title">Video</p>
+          <video id="v-test" controls playsinline preload="auto"></video>
+          <div class="lock-note" id="lock-note">Hãy xem hết video một lần để mở khóa phần chấm điểm.</div>
+          <details class="ref" id="ref-box">
+            <summary>Xem video gốc (tiếng Anh) để tham khảo</summary>
+            <video id="v-ref" controls playsinline preload="none"></video>
+          </details>
+        </div>
+
+        <div>
+        <fieldset id="rating-form" disabled>
+          <div id="criteria"></div>
+          <label class="field" for="comment" style="margin-top:4px">Nhận xét (không bắt buộc)</label>
+          <textarea id="comment" class="comment" maxlength="500" placeholder="Ví dụ: môi bị nhòe, cằm giật, lệch tiếng..."></textarea>
+        </fieldset>
+          <div class="row" style="margin-top:14px">
+            <button type="button" class="btn ghost" id="btn-prev">← Trước</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn" id="btn-next" disabled>Tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DONE ============ -->
+    <section id="screen-done" class="hidden">
+      <div class="card soft">
+        <h2>Cảm ơn bạn đã tham gia!</h2>
+        <p style="margin:0">Bạn đã chấm xong <b id="done-n"></b> video. Mã người đánh giá: <code id="done-pid"></code>.</p>
+        <div id="submit-status"></div>
+        <p id="manual-note" style="margin:14px 0 0; font-size:14px">Nếu kết quả chưa được gửi tự động, vui lòng tải file
+          bên dưới và gửi lại cho nhóm nghiên cứu.</p>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="btn-dl-json">Tải kết quả (.json)</button>
+          <button class="btn ghost" id="btn-dl-csv">Tải kết quả (.csv)</button>
+          <button class="btn ghost hidden" id="btn-retry">Gửi lại</button>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="btn-new">Phiên mới</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    EVTrans: English-to-Vietnamese video translation with talking-face synthesis. Câu trả lời được lưu tạm trên trình duyệt của bạn
+    cho đến khi hoàn tất. <a href="../index.html">Trang demo</a>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  "use strict";
+  const CFG = Object.assign({ ENDPOINT: "", STUDY_ID: "evtrans-mos-v1", REQUIRE_FULL_PLAY: true }, window.MOS_CONFIG || {});
+  const STORE_KEY = "mos_state_" + CFG.STUDY_ID;
+
+  // ---- Stimuli: 5 clips × 3 lip-sync back-ends of EVTrans ----
+  const CLIPS = ["vt_schools", "vt_golden", "bbc_beach", "bbc_odesa", "bbc_strikes"];
+  const MODELS = {
+    latentsync_16: "latentsync_translated_face.mp4",
+    iplap_classic: "loratalk_translated_face.mp4",
+    loratalk_paa:  "loratalk_translated_face.mp4",
+  };
+  const STIMULI = [];
+  for (const clip of CLIPS) for (const [model, file] of Object.entries(MODELS)) {
+    STIMULI.push({ id: `${clip}__${model}`, clip, model,
+      src: `../artifacts/${clip}/${model}/${file}`, ref: `../sources/${clip}.mp4` });
+  }
+
+  const CRITERIA = [
+    { key: "lipsync", title: "Đồng bộ khẩu hình", desc: "Chuyển động môi có khớp với giọng nói tiếng Việt không?" },
+    { key: "visual",  title: "Chất lượng hình ảnh", desc: "Vùng miệng, cằm, răng có sắc nét và tự nhiên không? Có nhòe, rung, viền ghép không?" },
+    { key: "overall", title: "Mức độ tự nhiên tổng thể", desc: "Nhìn chung video có giống một người thật đang nói tiếng Việt không?" },
+  ];
+  const SCALE = ["Rất kém", "Kém", "Trung bình", "Tốt", "Rất tốt"];
+
+  // ---- Helpers ----
+  const $ = (id) => document.getElementById(id);
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
+    "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // Random order but never the same clip twice in a row (reduces direct side-by-side comparison).
+  function buildOrder() {
+    for (let attempt = 0; attempt < 500; attempt++) {
+      const o = shuffle(STIMULI.map(s => s.id));
+      const byId = Object.fromEntries(STIMULI.map(s => [s.id, s]));
+      if (o.every((id, i) => i === 0 || byId[id].clip !== byId[o[i - 1]].clip)) return o;
+    }
+    return shuffle(STIMULI.map(s => s.id));
+  }
+  const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch { return null; } };
+
+  let state = null;
+  const stimById = Object.fromEntries(STIMULI.map(s => [s.id, s]));
+  $("n-trials").textContent = STIMULI.length;
+
+  // ---- Intro ----
+  const introFields = ["p-native", "p-exp", "p-device", "p-consent"];
+  function validateIntro() {
+    $("btn-start").disabled = !($("p-native").value && $("p-exp").value && $("p-device").value && $("p-consent").checked);
+  }
+  introFields.forEach(id => $(id).addEventListener("change", validateIntro));
+  const prev = load();
+  if (prev && !prev.finished && prev.order) $("btn-resume").classList.remove("hidden");
+
+  $("btn-start").addEventListener("click", () => {
+    state = {
+      study_id: CFG.STUDY_ID, participant_id: uuid(),
+      participant: { name: $("p-name").value.trim(), native_vi: $("p-native").value,
+        experience: $("p-exp").value, device: $("p-device").value },
+      started_at: new Date().toISOString(), user_agent: navigator.userAgent,
+      order: buildOrder(), idx: 0, answers: {}, finished: false, submitted: false,
+    };
+    save(); showTrial();
+  });
+  $("btn-resume").addEventListener("click", () => { state = prev; state.finished ? showDone() : showTrial(); });
+
+  // ---- Trial ----
+  function buildCriteria() {
+    $("criteria").innerHTML = CRITERIA.map(c => `
+      <div class="crit" role="radiogroup" aria-label="${c.title}">
+        <div class="crit-title">${c.title}</div>
+        <div class="crit-desc">${c.desc}</div>
+        <div class="likert">${SCALE.map((lbl, i) => `
+          <input type="radio" name="${c.key}" id="${c.key}-${i + 1}" value="${i + 1}">
+          <label for="${c.key}-${i + 1}"><b>${i + 1}</b>${lbl}</label>`).join("")}
+        </div>
+      </div>`).join("");
+    $("criteria").addEventListener("change", onRate);
+  }
+  buildCriteria();
+
+  let trialStart = 0;
+  const vt = $("v-test"), vr = $("v-ref");
+
+  function currentAnswer() {
+    const id = state.order[state.idx];
+    return state.answers[id] || (state.answers[id] = { plays: 0, completed: false, time_ms: 0 });
+  }
+
+  function showScreen(name) {
+    ["intro", "trial", "done"].forEach(n => $("screen-" + n).classList.toggle("hidden", n !== name));
+    window.scrollTo({ top: 0 });
+  }
+
+  function showTrial() {
+    showScreen("trial");
+    const id = state.order[state.idx], s = stimById[id], a = currentAnswer();
+    const n = state.order.length;
+    $("prog-bar").style.width = `${(state.idx / n) * 100}%`;
+    $("prog-label").textContent = `Video ${state.idx + 1} / ${n}`;
+    $("trial-title").textContent = `Video ${state.idx + 1}`;
+    vt.src = s.src; vt.load();
+    vr.pause(); vr.removeAttribute("src"); vr.dataset.src = s.ref; $("ref-box").open = false;
+    for (const c of CRITERIA) {
+      document.querySelectorAll(`input[name=${c.key}]`).forEach(r => { r.checked = String(a[c.key]) === r.value; });
+    }
+    $("comment").value = a.comment || "";
+    setLocked(CFG.REQUIRE_FULL_PLAY && !a.completed);
+    $("btn-prev").disabled = state.idx === 0;
+    $("btn-next").textContent = state.idx === n - 1 ? "Hoàn tất ✓" : "Tiếp →";
+    updateNext();
+    trialStart = performance.now();
+  }
+
+  function setLocked(locked) {
+    $("rating-form").disabled = locked;
+    $("lock-note").classList.toggle("hidden", !locked);
+  }
+  $("btn-prev").addEventListener("click", () => { if (state.idx > 0) { commitTime(); state.idx--; save(); showTrial(); } });
+
+  $("ref-box").addEventListener("toggle", () => {
+    if ($("ref-box").open && !vr.getAttribute("src")) { vr.src = vr.dataset.src; }
+    if ($("ref-box").open) vt.pause(); else vr.pause();
+  });
+  vr.addEventListener("play", () => vt.pause());
+  vt.addEventListener("play", () => { vr.pause(); });
+  vt.addEventListener("ended", () => {
+    const a = currentAnswer(); a.plays += 1; a.completed = true; save();
+    setLocked(false); updateNext();
+  });
+
+  function onRate(e) {
+    const a = currentAnswer();
+    a[e.target.name] = Number(e.target.value);
+    save(); updateNext();
+  }
+  $("comment").addEventListener("input", () => { currentAnswer().comment = $("comment").value; save(); });
+
+  function updateNext() {
+    const a = currentAnswer();
+    const ok = (!CFG.REQUIRE_FULL_PLAY || a.completed) && CRITERIA.every(c => a[c.key] >= 1);
+    $("btn-next").disabled = !ok;
+  }
+  function commitTime() { const a = currentAnswer(); a.time_ms += Math.round(performance.now() - trialStart); }
+
+  $("btn-next").addEventListener("click", () => {
+    commitTime(); vt.pause();
+    if (state.idx < state.order.length - 1) { state.idx++; save(); showTrial(); }
+    else { state.finished = true; state.finished_at = new Date().toISOString(); save(); showDone(); submit(); }
+  });
+
+  // Keyboard: 1-5 sets the first unanswered criterion.
+  document.addEventListener("keydown", (e) => {
+    if ($("screen-trial").classList.contains("hidden") || $("rating-form").disabled) return;
+    if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" && e.target.type === "text") return;
+    if (/^[1-5]$/.test(e.key)) {
+      const a = currentAnswer();
+      const c = CRITERIA.find(c => !(a[c.key] >= 1)) || CRITERIA[CRITERIA.length - 1];
+      const r = $(`${c.key}-${e.key}`); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true }));
+    } else if (e.key === "Enter" && !$("btn-next").disabled) { $("btn-next").click(); }
+  });
+
+  // ---- Results ----
+  function rows() {
+    return state.order.map((id, i) => {
+      const s = stimById[id], a = state.answers[id] || {};
+      return { study_id: state.study_id, participant_id: state.participant_id, name: state.participant.name,
+        native_vi: state.participant.native_vi, experience: state.participant.experience, device: state.participant.device,
+        trial: i + 1, stimulus: id, clip: s.clip, model: s.model,
+        lipsync: a.lipsync ?? "", visual: a.visual ?? "", overall: a.overall ?? "",
+        plays: a.plays ?? 0, time_ms: a.time_ms ?? 0, comment: a.comment ?? "",
+        started_at: state.started_at, finished_at: state.finished_at || "", user_agent: state.user_agent };
+    });
+  }
+  function toCSV(rs) {
+    const cols = Object.keys(rs[0]);
+    const esc = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+    return [cols.join(","), ...rs.map(r => cols.map(c => esc(r[c])).join(","))].join("\n");
+  }
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const fname = (ext) => `mos_${state.participant_id.slice(0, 8)}.${ext}`;
+  $("btn-dl-json").addEventListener("click", () => download(fname("json"), JSON.stringify({ ...state, rows: rows() }, null, 2), "application/json"));
+  $("btn-dl-csv").addEventListener("click", () => download(fname("csv"), "\ufeff" + toCSV(rows()), "text/csv"));
+  $("btn-retry").addEventListener("click", submit);
+  $("btn-new").addEventListener("click", () => {
+    if (!state.submitted && !confirm("Kết quả phiên này chưa được gửi. Bạn đã tải file kết quả chưa? Bấm OK để bắt đầu phiên mới.")) return;
+    localStorage.removeItem(STORE_KEY); location.reload();
+  });
+
+  function showDone() {
+    showScreen("done");
+    $("done-n").textContent = state.order.length;
+    $("done-pid").textContent = state.participant_id.slice(0, 8);
+    renderStatus();
+  }
+  function renderStatus(msg) {
+    const box = $("submit-status");
+    if (!CFG.ENDPOINT) { box.innerHTML = ""; return; }
+    if (state.submitted) { box.innerHTML = `<div class="status ok">Kết quả đã được gửi tới nhóm nghiên cứu.</div>`; $("btn-retry").classList.add("hidden"); $("manual-note").classList.add("hidden"); return; }
+    box.innerHTML = msg ? `<div class="status err">${msg}</div>` : `<div class="status">Đang gửi kết quả…</div>`;
+    $("btn-retry").classList.toggle("hidden", !msg);
+  }
+
+  async function submit() {
+    if (!CFG.ENDPOINT || state.submitted) { renderStatus(); return; }
+    renderStatus();
+    try {
+      // text/plain + no-cors avoids the CORS preflight that Apps Script does not answer.
+      await fetch(CFG.ENDPOINT, { method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ study_id: state.study_id, participant_id: state.participant_id, rows: rows() }) });
+      state.submitted = true; save(); renderStatus();
+    } catch (err) {
+      renderStatus("Không gửi được kết quả (" + err.message + "). Vui lòng bấm “Gửi lại” hoặc tải file kết quả.");
+    }
+  }
+})();
+</script>
+</body>
+</html>

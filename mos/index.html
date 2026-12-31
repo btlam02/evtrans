@@ -409,10 +409,17 @@
     if (!CFG.ENDPOINT || state.submitted) { renderStatus(); return; }
     renderStatus();
     try {
-      // text/plain + no-cors avoids the CORS preflight that Apps Script does not answer.
-      await fetch(CFG.ENDPOINT, { method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ study_id: state.study_id, participant_id: state.participant_id, rows: rows() }) });
+      const body = JSON.stringify({ study_id: state.study_id, participant_id: state.participant_id, rows: rows() });
+      const sameOrigin = new URL(CFG.ENDPOINT, location.href).origin === location.origin;
+      if (sameOrigin) {
+        // Local mos/server.py: real response, so a failed save is reported.
+        const res = await fetch(CFG.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || "HTTP " + res.status);
+      } else {
+        // text/plain + no-cors avoids the CORS preflight that Apps Script does not answer.
+        await fetch(CFG.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      }
       state.submitted = true; save(); renderStatus();
     } catch (err) {
       renderStatus("Không gửi được kết quả (" + err.message + "). Vui lòng bấm “Gửi lại” hoặc tải file kết quả.");

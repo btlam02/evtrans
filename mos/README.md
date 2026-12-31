@@ -20,3 +20,13 @@ Analyse:
 ```bash
 python mos/analyze.py ratings.csv downloads/ --min-time 3000 --latex
 ```
+
+## Save results on this machine (no GitHub needed)
+
+```bash
+tmux new -d -s mos "python mos/server.py --port 7880"
+```
+
+Raters open `http://<machine-ip>:7880/mos/`. Each finished session is written to
+`mos/results/sessions/<time>_<id>.json` and appended to `mos/results/ratings.csv`
+(git-ignored). The server refuses requests for `/mos/results` and `/.git`.
